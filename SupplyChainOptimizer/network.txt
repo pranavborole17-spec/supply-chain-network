@@ -1,0 +1,11 @@
+F "factory A" 100
+W "warehouse A" 80 0
+W "warehouse B" 60 0
+S "store A" 50
+S "store B" 70
+R 1 2 5 70
+R 1 3 8 60
+R 2 4 3 50
+R 2 5 6 40
+R 3 4 4 30
+R 3 5 2 60

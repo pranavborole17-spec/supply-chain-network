@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supply Chain Network Optimizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Supply Chain Network Optimizer</h1>
+        <p>Manage your supply chain and optimize transportation costs</p>
+        <span id="serverStatus">Checking server...</span>
+    </header>
+
+    <main>
+
+        <!-- Dashboard Statistics -->
+        <section class="stats">
+
+            <div class="card">
+                <h3>Total Locations</h3>
+                <p id="totalLocations">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Routes</h3>
+                <p id="totalRoutes">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Demand</h3>
+                <p id="totalDemand">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Cost</h3>
+                <p id="totalCost">0</p>
+            </div>
+
+        </section>
+
+        <!-- Locations Section -->
+        <section class="panel">
+
+            <div class="section-heading">
+                <h2>Locations</h2>
+                <button type="button" id="refreshButton">Refresh</button>
+                <span id="refreshMessage"></span>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>Capacity / Demand</th>
+                            <th>Current Stock</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="locationsTable">
+                        <tr>
+                            <td colspan="5">Loading locations...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- Location Management -->
+        <section class="panel">
+
+            <h2>Location Management</h2>
+            <p>Add new locations to your supply chain network.</p>
+
+            <div class="management-grid">
+
+                <!-- Add Factory -->
+                <form id="factoryForm" class="management-form">
+
+                    <h3>Add Factory</h3>
+
+                    <label for="factoryName">Factory Name</label>
+                    <input
+                        type="text"
+                        id="factoryName"
+                        placeholder="Enter factory name"
+                        required
+                    >
+
+                    <label for="factoryCapacity">Production Capacity</label>
+                    <input
+                        type="number"
+                        id="factoryCapacity"
+                        placeholder="Enter capacity"
+                        min="1"
+                        required
+                    >
+
+                    <button type="submit">Add Factory</button>
+
+                </form>
+
+                <!-- Add Warehouse -->
+                <form id="warehouseForm" class="management-form">
+
+                    <h3>Add Warehouse</h3>
+
+                    <label for="warehouseName">Warehouse Name</label>
+                    <input
+                        type="text"
+                        id="warehouseName"
+                        placeholder="Enter warehouse name"
+                        required
+                    >
+
+                    <label for="warehouseCapacity">Storage Capacity</label>
+                    <input
+                        type="number"
+                        id="warehouseCapacity"
+                        placeholder="Enter capacity"
+                        min="1"
+                        required
+                    >
+
+                    <button type="submit">Add Warehouse</button>
+
+                </form>
+
+                <!-- Add Retail Store -->
+                <form id="storeForm" class="management-form">
+
+                    <h3>Add Retail Store</h3>
+
+                    <label for="storeName">Store Name</label>
+                    <input
+                        type="text"
+                        id="storeName"
+                        placeholder="Enter store name"
+                        required
+                    >
+
+                    <label for="storeDemand">Store Demand</label>
+                    <input
+                        type="number"
+                        id="storeDemand"
+                        placeholder="Enter demand"
+                        min="1"
+                        required
+                    >
+
+                    <button type="submit">Add Store</button>
+
+                </form>
+
+            </div>
+
+            <p id="formMessage"></p>
+
+        </section>
+
+        <!-- Route Management -->
+        <section class="panel">
+
+            <h2>Route Management</h2>
+            <p>Connect two locations by creating a transportation route.</p>
+
+            <form id="routeForm" class="management-form route-form">
+
+                <label for="routeSource">Source Location</label>
+                <select id="routeSource" required>
+                    <option value="">Select source location</option>
+                </select>
+
+                <label for="routeDestination">Destination Location</label>
+                <select id="routeDestination" required>
+                    <option value="">Select destination location</option>
+                </select>
+
+                <label for="routeCost">Transportation Cost per Unit</label>
+                <input
+                    type="number"
+                    id="routeCost"
+                    min="0"
+                    placeholder="Enter transportation cost"
+                    required
+                >
+
+                <label for="routeCapacity">Route Capacity</label>
+                <input
+                    type="number"
+                    id="routeCapacity"
+                    min="1"
+                    placeholder="Enter route capacity"
+                    required
+                >
+
+                <button type="submit">Add Route</button>
+
+            </form>
+
+            <p id="routeMessage"></p>
+
+        </section>
+
+        <!-- Transportation Routes -->
+        <section class="panel">
+
+            <h2>Transportation Routes</h2>
+
+            <div class="table-container">
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Source</th>
+                            <th>Destination</th>
+                            <th>Cost</th>
+                            <th>Capacity</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="routesTable">
+                        <tr>
+                            <td colspan="4">Loading routes...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+        <!-- Network Optimization -->
+        <section class="panel optimize">
+
+            <h2>Network Optimization</h2>
+
+            <p>
+                Find the minimum transportation cost for the supply chain.
+            </p>
+
+            <button onclick="optimizeNetwork()">
+                Optimize Network
+            </button>
+
+            <div id="optimizationResult">
+                <p>Optimization results will appear here.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>Supply Chain Network Optimizer | C++ Backend</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
